@@ -132,4 +132,83 @@ public class Game {
         }
     }
 
+    private  void showInstructions() {
+
+        System.out.println("Explore four rooms in any order and collect four keys.");
+
+        System.out.println("Each new keys gives 100XP and one level.");
+
+        System.out.println("Each level gives +20 max HP and +10 current HP");
+
+        System.out.println("Wrong puzzle answers cost 20 HP");
+
+        System.out.println("Use 0 to leave a challenge");
+
+        System.out.println("Approach the next exit with all four keys to win.");
+
+        System.out.println("At 0 HP you lose");
+    }
+
+    public void start() {
+
+        System.out.println(" ====== THE FORGOTTEN CASTLE ======");
+
+        showInstructions();
+
+        createCharacter();
+
+        createRooms();
+
+        boolean won = false;
+        boolean quit = false;
+
+        while(player.isAlive() && !won && !quit) {
+
+            showMainMenu();
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+
+                case "1":
+                    exploreRoom();
+                    break;
+
+                case "2":
+                    player.showStatistics();
+                    break;
+
+                case "3":
+                    showInstructions();
+                    break;
+
+                case "4":
+                    won = exitDoor.approach(player);
+                    break;
+
+                case "0":
+                    quit = true;
+                    break;
+
+                default:
+                    System.out.printf("Invalid choice. Try again");
+            }
+        }
+
+        if (won) {
+
+            System.out.println("YOU WIN!! You escaped the castle!!");
+        } else if (!player.isAlive()) {
+
+            System.out.println("GAME OVER! Your health reached 0.");
+        }  else {
+
+            System.out.println("You quit the game.");
+        }
+
+        player.showStatistics();
+
+        scanner.close();
+    }
+
 }

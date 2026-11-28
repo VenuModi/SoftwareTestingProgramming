@@ -22,7 +22,7 @@ public class ExitDoor {
 
         for (KeyType keyType : KeyType.values()) {
 
-            if (!player.hasKey(keyType)) {
+            if (player.hasKey(keyType)) {
 
                 locks.put(keyType, true);
             }
@@ -36,9 +36,8 @@ public class ExitDoor {
             + (locks.get(keyType) ? "UNLOCKED" : "LOCKED"));
         }
 
-        System.out.println("Locks opened: " + opened + "/"
-        + KeyType.values().length);
+        System.out.println("Locks opened: " + opened + "/4");
 
-        return opened == KeyType.values().length;
+        return opened == 4;
     }
 }
