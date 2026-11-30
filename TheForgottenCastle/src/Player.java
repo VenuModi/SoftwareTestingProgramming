@@ -1,3 +1,4 @@
+import java.sql.SQLOutput;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -98,6 +99,42 @@ public class Player {
         + " | " + experience + " XP"
         + " | Health: " + health + "/" + maxHealth
         + " | Keys: " + keys.size() + "/4");
+    }
+
+    public void  showCharacterSheet() {
+        System.out.println("\n====================================");
+        System.out.println("        CHARACTER SHEET");
+        System.out.println("\n====================================");
+
+        System.out.println("Character Name: " + name);
+
+        System.out.println("Level: " + level);
+
+        System.out.println("Experience: " + experience + " XP");
+
+        System.out.println("Health: " + health + "/" + maxHealth + " HP");
+
+        System.out.println("Keys collected: " + keys.size() + "/4");
+
+        showKeyStatus();
+
+        System.out.println("========================================");
+    }
+
+    private void showKeyStatus() {
+
+        System.out.println("\n------ COLLECTED KEYS ------");
+
+        for (KeyType keyType : KeyType.values()) {
+
+            if (hasKey(keyType)) {
+
+                System.out.println(keyType + " Key: [Collected]");
+            } else {
+
+                System.out.println(keyType + " Key: [Missing]");
+            }
+        }
     }
 
 }

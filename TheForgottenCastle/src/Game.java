@@ -30,7 +30,7 @@ public class Game {
 
             menu.showMainMenu(player);
 
-            int choice = menu.readChoice(scanner, 0, 4);
+            int choice = menu.readChoice(scanner, 0, 5);
 
             switch (choice) {
 
@@ -39,7 +39,7 @@ public class Game {
                     break;
 
                 case 2:
-                    player.showStatistics();
+                    player.showCharacterSheet();
                     break;
 
                 case 3:
@@ -48,6 +48,10 @@ public class Game {
 
                 case 4:
                     won = exitDoor.approach(player);
+                    break;
+
+                case 5:
+                    instructions.openInstructionsPDF();
                     break;
 
                 case 0:
@@ -66,9 +70,9 @@ public class Game {
         String name;
 
         do {
-            System.out.println("Enter your character's name:");
+            System.out.println("\nEnter your character's name:");
 
-            name = scanner.next().trim();
+            name = scanner.nextLine().trim();
 
             if (name.isEmpty()) {
                 System.out.println("Name cannot be blank!!");

@@ -12,6 +12,7 @@ public class Menu {
         System.out.println("2. View character statistics");
         System.out.println("3. View game instructions");
         System.out.println("4. Approach exit door");
+        System.out.println("5. Open Adventure guide in PDF");
         System.out.println("0. Quit");
     }
 
